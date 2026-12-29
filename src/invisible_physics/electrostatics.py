@@ -16,7 +16,7 @@ undocumented arbitrary clipping, this module provides two explicit, documented s
 1. "core_cutoff" (default): Distances r < r_min are clamped to r_min (equivalent to treating the
    charge outside r_min as a point charge and capping the radial denominator at r_min inside the core),
    while setting the vector direction precisely at r = 0 to zero to avoid 0/0 division.
-2. "softening": Plumber softening where |r - r_i| is replaced by sqrt(|r - r_i|^2 + r_min^2),
+2. "softening": Plummer softening where |r - r_i| is replaced by sqrt(|r - r_i|^2 + r_min^2),
    creating a smooth, infinitely differentiable potential and field profile inside r_min.
 3. "mask": Evaluates the exact point-charge expression and masks points with |r - r_i| < r_min
    as np.nan (plus returning a boolean singularity mask) so downstream analysis can exclude cores.
